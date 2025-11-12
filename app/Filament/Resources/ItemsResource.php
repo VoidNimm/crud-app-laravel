@@ -10,6 +10,8 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Filament\Forms\Components\FileUpload;
+use Filament\Tables\Columns\ImageColumn;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 
@@ -23,6 +25,8 @@ class ItemsResource extends Resource
     protected static ?string $navigationLabel = 'Produk';
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+
 
     public static function form(Form $form): Form
     {
@@ -42,6 +46,14 @@ class ItemsResource extends Resource
                     ->required()
                     ->numeric()
                     ->default(0),
+                FileUpload::make('image')
+                    ->image()
+                    ->disk('public')
+                    ->directory('products')
+                    ->visibility('public')
+                    ->imagePreviewHeight('80')
+                    ->maxSize(2048)
+                    ->previewable(false),
             ]);
     }
 
@@ -49,10 +61,15 @@ class ItemsResource extends Resource
     {
         return $table
             ->columns([
+                ImageColumn::make('image')
+                    ->label('Gambar')
+                    ->disk('public')
+                    ->square()
+                    ->visibility('public'),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('price')
-                    ->formatStateUsing(fn($state) => 'Rp. '.number_format($state, 0, ',', '.'))
+                    ->formatStateUsing(fn($state) => 'Rp. ' . number_format($state, 0, ',', '.'))
                     ->extraAttributes([
                         'class' => 'text-right text-green-600 font-medium', // warna + align
                     ]),

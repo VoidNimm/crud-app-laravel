@@ -8,9 +8,24 @@ use Illuminate\View\View;
 
 class ItemController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $items = items::all();
-        return view('items.index', ['items' => $items]);
+        $query = items::query();
+        
+        // Fitur search berdasarkan nama atau deskripsi
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('description', 'like', '%' . $search . '%');
+            });
+        }
+        
+        $items = $query->get();
+        
+        return view('welcome', [
+            'items' => $items,
+            'search' => $request->search ?? ''
+        ]);
     }
 }

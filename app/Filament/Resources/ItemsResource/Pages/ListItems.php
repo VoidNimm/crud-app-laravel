@@ -16,4 +16,9 @@ class ListItems extends ListRecords
             Actions\CreateAction::make(),
         ];
     }
+    
+    public function getView(): string
+    {
+        return 'filament.resources.items-resource.pages.list-items';
+    }
 }
