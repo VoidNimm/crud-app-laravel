@@ -15,7 +15,12 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ItemsResource extends Resource
 {
+
     protected static ?string $model = Items::class;
+
+    protected static ?string $modelLabel = 'Produk';
+
+    protected static ?string $navigationLabel = 'Produk';
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
@@ -47,8 +52,10 @@ class ItemsResource extends Resource
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('price')
-                    ->money()
-                    ->sortable(),
+                    ->formatStateUsing(fn($state) => 'Rp. '.number_format($state, 0, ',', '.'))
+                    ->extraAttributes([
+                        'class' => 'text-right text-green-600 font-medium', // warna + align
+                    ]),
                 Tables\Columns\TextColumn::make('stock')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')

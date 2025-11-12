@@ -54,7 +54,6 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
-            // ...
             ->
             colors([
             'danger' => Color::Rose,
